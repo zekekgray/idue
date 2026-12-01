@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>iDue</title>
+
+<!-- ================= CSS (separate block) ================= -->
+<style>
+/* === START: IDUE TOKENS === */
+:root{--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sub:rgba(60,60,67,.62);--line:rgba(60,60,67,.14);--sage:#9CAF88;--sage-d:#4F6B3F;--red:#ff3b30;--orange:#ff9500;--green:#34c759;--blue:#007aff;color-scheme:light dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#fff;--sub:rgba(235,235,245,.6);--line:rgba(84,84,88,.5);--sage-d:#B9CCA6}}
+/* === END: IDUE TOKENS === */
+
+/* === START: IDUE BASE === */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));min-height:100dvh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+main{max-width:560px;margin:0 auto}
+/* === END: IDUE BASE === */
+
+/* === START: IDUE HEADER === */
+.top{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 20px 4px}
+h1{margin:0;font:800 36px/1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-1px}
+.date{margin-top:6px;font-size:14px;color:var(--sub)}
+.pill{width:44px;height:44px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:var(--text);position:relative;isolation:isolate;overflow:hidden;
+background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.2));-webkit-backdrop-filter:blur(12px) saturate(190%);backdrop-filter:blur(12px) saturate(190%);
+border:.8px solid rgba(255,255,255,.5);border-top-color:rgba(255,255,255,.9);box-shadow:0 8px 24px -6px rgba(0,0,0,.16),inset 0 1.5px 0 rgba(255,255,255,.9);transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+@media(prefers-color-scheme:dark){.pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}}
+.pill:active{transform:scale(.9)}
+.pill svg{width:24px;height:24px;fill:currentColor}
+/* === END: IDUE HEADER === */
+
+/* === START: IDUE HERO === */
+.hero{margin:16px 16px 4px;padding:20px;border-radius:26px;background:var(--card);box-shadow:0 8px 28px rgba(0,0,0,.07)}
+.hero h2{margin:0;font:700 24px/1.2 -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.4px}
+.hero p{margin:6px 0 0;color:var(--sub);font-size:15px}
+.hero.warn{background:linear-gradient(160deg,var(--card),rgba(255,149,0,.12))}
+.hero.bad{background:linear-gradient(160deg,var(--card),rgba(255,59,48,.12))}
+.hero.ok{background:linear-gradient(160deg,var(--card),rgba(156,175,136,.28))}
+.risk{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:14px;background:rgba(255,149,0,.15);color:#B25E00;font:700 14px -apple-system,sans-serif}
+@media(prefers-color-scheme:dark){.risk{color:#FFB340}}
+/* === END: IDUE HERO === */
+
+/* === START: IDUE CHIPS + LIST === */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:17px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip i{font-style:normal;opacity:.6;font-variant-numeric:tabular-nums;font-size:12.5px}
+.sec{padding:20px 22px 8px;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.list{margin:0 16px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.05)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-top:.5px solid var(--line)}
+.item:first-child{border-top:0}
+.badge{flex:none;width:58px;padding:7px 4px;border-radius:14px;text-align:center;font:800 18px/1 -apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.badge small{display:block;margin-top:3px;font-size:10px;font-weight:700;opacity:.8}
+.b-red{background:rgba(255,59,48,.14);color:var(--red)}.b-orange{background:rgba(255,149,0,.16);color:#C77700}
+.b-green{background:rgba(52,199,89,.16);color:#1F9D44}.b-gray{background:rgba(142,142,147,.16);color:var(--sub)}
+.info{flex:1;min-width:0;text-align:left;padding:4px 0}
+.name{font-weight:700;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{font-size:13px;color:var(--sub);margin-top:1px}
+.stake{font-size:12.5px;font-weight:600;color:#C77700;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.done{flex:none;height:38px;padding:0 16px;border-radius:19px;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.done:active{transform:scale(.92)}
+.empty{text-align:center;color:var(--sub);padding:56px 36px}
+.empty b{display:block;color:var(--text);font:700 20px -apple-system,sans-serif;margin-bottom:6px}
+.empty button{margin-top:18px;height:46px;padding:0 24px;border-radius:23px;background:var(--text);color:var(--bg);font-weight:700}
+.note{font-size:12.5px;color:var(--sub);text-align:center;margin:26px 36px 0;line-height:1.5}
+@keyframes out{to{opacity:0;transform:translateX(30px)}}
+.item.leaving{animation:out .22s ease forwards}
+/* === END: IDUE CHIPS + LIST === */
+
+/* === START: IDUE FAB + TOAST === */
+.fab{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:60px;height:60px;border-radius:50%;background:var(--sage);border:2px solid #fff;box-shadow:0 8px 22px rgba(83,102,68,.4);display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:5}
+.fab:active{transform:scale(.9)}
+.fab svg{width:28px;height:28px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;fill:none}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translate(-50%,14px);opacity:0;z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:6px 6px 6px 18px;border-radius:24px;background:rgba(28,28,30,.94);color:#fff;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.28);pointer-events:none;transition:opacity .2s,transform .35s cubic-bezier(.34,1.5,.64,1)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{height:36px;padding:0 16px;border-radius:18px;background:var(--sage);color:#1c1c1e;font-weight:700}
+/* === END: IDUE FAB + TOAST === */
+
+/* === START: IDUE SHEET === */
+.bg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center}
+.bg.on{display:flex}
+.sheet{width:100%;max-width:560px;max-height:92dvh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 18px);animation:up .34s cubic-bezier(.22,.9,.24,1);overscroll-behavior:contain}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 14px;text-align:center;font:700 19px -apple-system,sans-serif}
+.seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(118,118,128,.16);margin-bottom:12px}
+.seg button{flex:1;min-height:38px;border-radius:9px;font-weight:600;font-size:14px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.14);font-weight:700}
+.grp{background:var(--card);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;min-height:50px;border-top:.5px solid var(--line)}
+.row:first-child{border-top:0}
+.row label{white-space:nowrap}
+.row input,.row select{flex:1;min-width:0;height:48px;border:0;background:none;color:var(--text);font:inherit;text-align:right;outline:none}
+.err{color:var(--red);font-size:13px;font-weight:600;margin:-4px 6px 10px;min-height:0}
+.sug{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+.sug::-webkit-scrollbar{display:none}
+.sug button{flex:none;height:32px;padding:0 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:600}
+.btn{width:100%;height:52px;border-radius:26px;background:var(--text);color:var(--bg);font-weight:700;font-size:17px;margin-top:4px}
+.btn.alt{background:none;color:var(--blue);height:46px;font-weight:600;font-size:16px}
+.btn.del{color:var(--red)}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 16px;text-align:left;border-top:.5px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow b{display:block;font-size:16px}.mrow span{display:block;font-size:13px;color:var(--sub)}
+.mic{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+textarea{width:100%;min-height:120px;border:0;border-radius:16px;padding:12px 14px;background:var(--card);color:var(--text);font:13px/1.4 ui-monospace,Menlo,monospace;resize:none;outline:none}
+/* === END: IDUE SHEET === */
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+
+<body>
+<main>
+  <header class="top">
+    <div><h1>iDue</h1><div class="date" id="date"></div></div>
+    <button class="pill" id="more" aria-label="More options" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
+  </header>
+  <section class="hero" id="hero" aria-live="polite"></section>
+  <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+  <div id="app"></div>
+  <p class="note">Nothing slips. Saved on this phone only, no account needed.</p>
+</main>
+<button class="fab" id="fab" aria-label="Add a reminder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tund" hidden>Undo</button></div>
+<div class="bg" id="bg"><div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+
+<!-- ================= JS (separate block) ================= -->
+<script>
+/* === START: IDUE DATA === */
+var TYPES={bill:{label:'Bills',one:'Bill',done:'Paid',date:'Due date',from:'due',icon:'💳',ph:'BDO credit card',sug:[['Credit card','m1'],['Electricity','m1'],['Water','m1'],['Internet','m1'],['Rent','m1']]},
+ maint:{label:'Maintenance',one:'Maintenance',done:'Done',date:'Next service',from:'today',icon:'🔧',ph:'Aircon cleaning',sug:[['Aircon cleaning','m6'],['Car oil change','m6'],['Water filter','m3'],['Motorbike service','m3']]},
+ refill:{label:'Refills',one:'Refill',done:'Refilled',date:'Runs out on',from:'today',icon:'💊',ph:'Vitamins',sug:[['Vitamins','m1'],['Prescription','m1'],['Water refill','w'],['Pet food','m1']]}};
+var REP={0:'Once','w':'Weekly','m1':'Monthly','m3':'Every 3 months','m6':'Every 6 months','y':'Yearly'};
+var KEY='idue.items.v2',OLD='due.items.v1',items=[],filter='all',type='bill',editId=null,undoSnap=null,undoT=0,lastDay='';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(){try{var v=localStorage.getItem(KEY);if(v)return JSON.parse(v)||[];var o=JSON.parse(localStorage.getItem(OLD)||'[]'),m={7:'w',30:'m1',90:'m3',180:'m6',365:'y'};
+ return o.map(function(x){return{id:x.id,type:x.type,name:x.name,date:x.date,rep:m[x.rep]||0,alert:x.alert,stake:x.stake||'',amt:0}})}catch(e){return[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+/* === END: IDUE DATA === */
+
+/* === START: IDUE DATES === */
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function parse(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function addMonths(d,n){var x=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),last));return x}
+function step(d,rep){return rep==='w'?addDays(d,7):rep==='y'?addMonths(d,12):addMonths(d,parseInt(String(rep).slice(1),10))}
+function left(i){return Math.round((parse(i.date)-today())/864e5)}
+function peso(n){return'₱'+Number(n).toLocaleString('en-PH')}
+/* === END: IDUE DATES === */
+
+/* === START: IDUE FEEDBACK === */
+function buzz(n){try{if(navigator.vibrate)navigator.vibrate(n||8)}catch(e){}}
+function toast(msg,undo){$('tmsg').textContent=msg;var u=$('tund');u.hidden=!undo;$('toast').classList.add('on');clearTimeout(undoT);undoT=setTimeout(function(){$('toast').classList.remove('on');undoSnap=null},undo?5500:2400)}
+$('tund').onclick=function(){if(undoSnap){items=undoSnap;undoSnap=null;save();render();buzz(12)}$('toast').classList.remove('on')};
+/* === END: IDUE FEEDBACK === */
+
+/* === START: IDUE RENDER === */
+function render(){
+ lastDay=fmt(today());
+ $('date').textContent=new Date().toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric'});
+ var urgent=items.filter(function(i){return left(i)<=i.alert}),late=items.filter(function(i){return left(i)<0}),risk=urgent.reduce(function(a,i){return a+(+i.amt||0)},0),h=$('hero');
+ if(!items.length){h.className='hero';h.innerHTML='<h2>What do you keep forgetting?</h2><p>Add the bills, services and refills that cost you when you miss them.</p>'}
+ else if(!urgent.length){h.className='hero ok';h.innerHTML='<h2>You’re clear.</h2><p>Nothing needs you right now. Next up is '+esc(items.slice().sort(function(a,b){return left(a)-left(b)})[0].name)+'.</p>'}
+ else{h.className='hero '+(late.length?'bad':'warn');h.innerHTML='<h2>'+urgent.length+(urgent.length===1?' thing needs':' things need')+' you</h2><p>'+(late.length?late.length+' already late.':'Handle them before they cost you.')+'</p>'+(risk?'<span class="risk">'+peso(risk)+' at stake</span>':'')}
+ var cnt={all:items.length};Object.keys(TYPES).forEach(function(k){cnt[k]=items.filter(function(i){return i.type===k}).length});
+ $('chips').innerHTML=[['all','All']].concat(Object.keys(TYPES).map(function(k){return[k,TYPES[k].label]})).map(function(c){return'<button class="chip" aria-pressed="'+(filter===c[0])+'" data-f="'+c[0]+'">'+c[1]+'<i>'+cnt[c[0]]+'</i></button>'}).join('');
+ var L=items.filter(function(i){return filter==='all'||i.type===filter}).sort(function(a,b){return left(a)-left(b)});
+ if(!L.length){$('app').innerHTML='<div class="empty"><b>'+(items.length?'Nothing here':'Nothing tracked yet')+'</b>'+(items.length?'No '+(TYPES[filter]?TYPES[filter].label.toLowerCase():'items')+' yet.':'Start with the one that usually catches you off guard.')+'<br><button data-add>Add a reminder</button></div>';return}
+ var G=[['Overdue',L.filter(function(i){return left(i)<0})],['Due soon',L.filter(function(i){return left(i)>=0&&left(i)<=i.alert})],['Later',L.filter(function(i){return left(i)>i.alert})]];
+ $('app').innerHTML=G.filter(function(g){return g[1].length}).map(function(g){return'<div class="sec">'+g[0]+'</div><div class="list">'+g[1].map(row).join('')+'</div>'}).join('')}
+function row(i){var d=left(i),T=TYPES[i.type],cls=d<0?'b-red':d<=i.alert?'b-orange':d<=30?'b-green':'b-gray',big=d===0?'Today':Math.abs(d),lab=d<0?(Math.abs(d)===1?'day late':'days late'):d===0?'':(d===1?'day left':'days left');
+ var dt=parse(i.date).toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'}),st=i.stake||i.amt?'<div class="stake">⚠ '+esc(i.stake||'')+(i.stake&&i.amt?' · ':'')+(i.amt?peso(i.amt):'')+'</div>':'';
+ return'<div class="item" id="r'+i.id+'"><div class="badge '+cls+'">'+big+'<small>'+lab+'</small></div><button class="info" data-edit="'+i.id+'"><div class="name">'+T.icon+' '+esc(i.name)+'</div><div class="meta">'+dt+(i.rep?' · '+REP[i.rep]:'')+'</div>'+(d<=i.alert?st:'')+'</button><button class="done" data-done="'+i.id+'">'+T.done+'</button></div>'}
+/* === END: IDUE RENDER === */
+
+/* === START: IDUE ACTIONS === */
+function markDone(id){var i=items.find(function(x){return x.id===id});if(!i)return;undoSnap=JSON.parse(JSON.stringify(items));buzz([10,30,10]);
+ var el=$('r'+id);function go(){if(!i.rep)items=items.filter(function(x){return x!==i});else{var n=TYPES[i.type].from==='today'?step(today(),i.rep):step(parse(i.date),i.rep);while(n<today())n=step(n,i.rep);i.date=fmt(n)}
+  save();render();toast(i.name+' marked '+TYPES[i.type].done.toLowerCase(),true)}
+ if(el&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.classList.add('leaving');setTimeout(go,200)}else go()}
+function saveItem(){var n=$('f-name').value.trim(),d=$('f-date').value,e=$('err');
+ if(!n){e.textContent='Give it a name.';$('f-name').focus();buzz(30);return}
+ if(!d){e.textContent='Pick a date.';buzz(30);return}
+ var data={type:type,name:n,date:d,rep:$('f-rep').value==='0'?0:$('f-rep').value,alert:+$('f-alert').value,stake:$('f-stake').value.trim(),amt:Math.max(0,+$('f-amt').value||0)};
+ undoSnap=null;if(editId)Object.assign(items.find(function(x){return x.id===editId}),data);else items.push(Object.assign({id:Date.now().toString(36)},data));
+ save();closeSheet();render();buzz(12);toast(editId?'Changes saved':'Reminder added');askNotif()}
+/* === END: IDUE ACTIONS === */
+
+/* === START: IDUE SHEETS === */
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('bg').classList.add('on');$('sheet').scrollTop=0;try{$('sheet').focus({preventScroll:true})}catch(e){}}
+function closeSheet(){$('bg').classList.remove('on')}
+function form(id){editId=id||null;var i=id&&items.find(function(x){return x.id===id});type=i?i.type:(filter!=='all'?filter:'bill');
+ openSheet('<h3>'+(i?'Edit reminder':'New reminder')+'</h3><div class="seg" id="seg"></div><div class="sug" id="sug"></div><div class="grp">'+
+ '<div class="row"><label for="f-name">Name</label><input id="f-name" maxlength="60" autocomplete="off"></div>'+
+ '<div class="row"><label for="f-date" id="dl">Due date</label><input id="f-date" type="date"></div>'+
+ '<div class="row"><label for="f-rep">Repeats</label><select id="f-rep">'+Object.keys(REP).map(function(k){return'<option value="'+k+'">'+REP[k]+'</option>'}).join('')+'</select></div>'+
+ '<div class="row"><label for="f-alert">Alert before</label><select id="f-alert"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option></select></div></div>'+
+ '<div class="grp"><div class="row"><label for="f-stake">What’s at stake?</label><input id="f-stake" maxlength="60" placeholder="Late fee, penalty…"></div><div class="row"><label for="f-amt">Amount (₱)</label><input id="f-amt" type="number" inputmode="decimal" min="0" placeholder="Optional"></div></div>'+
+ '<div class="err" id="err" role="alert"></div><button class="btn" id="fsave">Save</button>'+(i?'<button class="btn alt del" id="fdel">Delete</button>':'')+'<button class="btn alt" data-close>Cancel</button>');
+ $('f-name').value=i?i.name:'';$('f-date').value=i?i.date:fmt(addDays(today(),7));$('f-rep').value=i?String(i.rep):'m1';$('f-alert').value=i?String(i.alert):'3';$('f-stake').value=i?i.stake:'';$('f-amt').value=i&&i.amt?i.amt:'';
+ seg();$('fsave').onclick=saveItem;
+ if(i)$('fdel').onclick=function(){undoSnap=JSON.parse(JSON.stringify(items));items=items.filter(function(x){return x.id!==editId});save();closeSheet();render();buzz(20);toast('Reminder deleted',true)}}
+function seg(){var T=TYPES[type];$('seg').innerHTML=Object.keys(TYPES).map(function(k){return'<button type="button" aria-pressed="'+(k===type)+'" data-t="'+k+'">'+TYPES[k].one+'</button>'}).join('');
+ $('dl').textContent=T.date;$('f-name').placeholder=T.ph;
+ $('sug').style.display=editId?'none':'flex';$('sug').innerHTML=T.sug.map(function(s){return'<button type="button" data-s="'+esc(s[0])+'" data-r="'+s[1]+'">'+esc(s[0])+'</button>'}).join('')}
+function menu(){openSheet('<h3>iDue</h3><div class="grp">'+
+ '<button class="mrow" data-m="notif"><span class="mic" style="background:#FF9F0A">🔔</span><span><b>Reminders</b><span>'+notifState()+'</span></span></button>'+
+ '<button class="mrow" data-m="copy"><span class="mic" style="background:#34C759">⧉</span><span><b>Copy backup</b><span>Keep your list safe if you clear this browser</span></span></button>'+
+ '<button class="mrow" data-m="restore"><span class="mic" style="background:#5E5CE6">↺</span><span><b>Restore from backup</b><span>Paste a backup you copied before</span></span></button></div><button class="btn alt" data-close>Done</button>')}
+function restoreForm(){openSheet('<h3>Restore backup</h3><textarea id="rtx" placeholder="Paste your backup here" aria-label="Backup text"></textarea><div class="err" id="err" role="alert"></div><button class="btn" id="rgo">Restore</button><button class="btn alt" data-close>Cancel</button>');
+ $('rgo').onclick=function(){try{var v=JSON.parse($('rtx').value);if(!Array.isArray(v))throw 0;items=v.filter(function(x){return x&&x.name&&x.date&&TYPES[x.type]}).map(function(x){return{id:String(x.id||Date.now()+Math.random()),type:x.type,name:String(x.name),date:String(x.date),rep:REP[x.rep]?x.rep:0,alert:+x.alert||3,stake:String(x.stake||''),amt:+x.amt||0}});save();closeSheet();render();toast(items.length+' reminders restored')}catch(e){$('err').textContent='That doesn’t look like an iDue backup. Copy it again and paste the full text.';buzz(30)}}}
+/* === END: IDUE SHEETS === */
+
+/* === START: IDUE NOTIFICATIONS === */
+function notifState(){if(!('Notification' in window))return'Not supported in this browser';return Notification.permission==='granted'?'On. You’ll get a daily alert when you open iDue':Notification.permission==='denied'?'Blocked. Allow notifications in browser settings':'Tap to turn on'}
+function askNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+function notifyDue(){try{if(!('Notification' in window)||Notification.permission!=='granted')return;var k='idue.lastNotif',t=fmt(today());if(localStorage.getItem(k)===t)return;
+ var u=items.filter(function(i){return left(i)<=i.alert});if(!u.length)return;new Notification('iDue: '+u.length+(u.length===1?' thing needs':' things need')+' you',{body:u.slice(0,3).map(function(i){return i.name+' ('+(left(i)<0?'late':left(i)+'d')+')'}).join(', ')});localStorage.setItem(k,t)}catch(e){}}
+/* === END: IDUE NOTIFICATIONS === */
+
+/* === START: IDUE EVENTS === */
+document.addEventListener('click',function(e){var t=e.target.closest('button,.bg');if(!t)return;
+ if(t.id==='bg'&&e.target===t||t.hasAttribute('data-close')){closeSheet();return}
+ if(t.id==='fab'||t.hasAttribute('data-add')){buzz();form();return}
+ if(t.id==='more'){buzz();menu();return}
+ if(t.dataset.f){filter=t.dataset.f;buzz(6);render();return}
+ if(t.dataset.done){markDone(t.dataset.done);return}
+ if(t.dataset.edit){buzz(6);form(t.dataset.edit);return}
+ if(t.dataset.t){type=t.dataset.t;buzz(6);seg();return}
+ if(t.dataset.s){$('f-name').value=t.dataset.s;$('f-rep').value=t.dataset.r;buzz(6);return}
+ if(t.dataset.m==='notif'){if(!('Notification' in window))return toast('Notifications aren’t supported here');try{Notification.requestPermission().then(function(){menu();notifyDue()})}catch(x){}}
+ if(t.dataset.m==='copy'){var s=JSON.stringify(items);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){closeSheet();toast('Backup copied')},function(){openSheet('<h3>Your backup</h3><textarea id="rtx" readonly aria-label="Backup text">'+esc(s)+'</textarea><button class="btn" data-close>Done</button>');$('rtx').select()})}
+ if(t.dataset.m==='restore')restoreForm()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id&&e.target.id.indexOf('f-')===0&&e.target.tagName==='INPUT'){e.preventDefault();saveItem()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&fmt(today())!==lastDay)render()});
+setInterval(function(){if(!document.hidden&&fmt(today())!==lastDay)render()},60000);
+/* === END: IDUE EVENTS === */
+
+items=load();render();notifyDue();
+</script>
+</body>
+</html>
