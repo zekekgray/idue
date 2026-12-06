@@ -1201,7 +1201,7 @@ setInterval(notifyTimed,30000);
 
 /* === START: RELY API + SYNC + JOIN === */
 /* === START: RELY HOSTED CONFIG === */
-var RELY_API_URL='https://script.google.com/macros/s/AKfycby84Nrkb1CtVNMOTRwB7jmwZqoWQVKrxndbIlsg4bAPzUggwgbz7_AOMpQXK2wY-Mv0yA/exec';
+var RELY_API_URL='https://script.google.com/macros/s/AKfycbxEWZpgkaJRHNQLXBBNiGKXKMg9pBJh6jMQ1rjwAIENIga41YGWxsDZmIpVTty8sWGW/exec';
 /* === END: RELY HOSTED CONFIG === */
 var RELY=Object.assign({apiUrl:RELY_API_URL,join:(new URLSearchParams(location.search).get('join')||'').replace(/[^A-Za-z0-9_-]/g,'')},window.__RELY__||{}),CREDK='idue.cred.v1',NAMEK='idue.name',BKK='idue.backup.v1',JNK='idue.joined.v1',syncing=0,lastSync=0;
 function rjson(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
