@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ArtiByte Ministry Solutions — Church Onboarding</title>
+<style>
+:root{--navy:#17203a;--gold:#cbb27a;--gold2:#e2d2a7;--ivory:#fbfaf6;--line:#ddd3b8;--muted:#72798a;--serif:"Iowan Old Style",Palatino,Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif;background:var(--ivory);color:#23283a}
+button,input{font:inherit}button{cursor:pointer}
+.app{height:100vh;height:100dvh;display:grid;grid-template-columns:340px minmax(0,1fr)}
+aside{background:linear-gradient(165deg,var(--navy),#0e1526);color:#f5f2e8;padding:40px 30px;display:flex;flex-direction:column;overflow:auto}
+.brand{font-size:23px;letter-spacing:.12em;font-weight:600}.sub{font-size:10px;letter-spacing:.2em;color:var(--gold2);margin-top:4px}
+aside h2{font:400 32px/1.15 var(--serif);margin:44px 0 26px}
+.st{display:flex;gap:13px;align-items:center;padding:11px 10px;border:0;background:none;color:inherit;text-align:left;border-radius:14px;opacity:.5}
+.st i{width:32px;height:32px;border:1px solid #ffffff44;border-radius:50%;display:grid;place-items:center;font:11px sans-serif}
+.st.on,.st.done{opacity:1}.st.on{background:#ffffff0f}.st.on i{background:var(--gold);color:var(--navy)}.st.done i{border-color:#6ca88c;color:#bde0cf}
+main{display:flex;flex-direction:column;min-height:0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 32px;border-bottom:1px solid #e5dfd1}
+footer{border:0;border-top:1px solid #e5dfd1;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+section{flex:1;overflow:auto;padding:36px 44px;display:none}section.on{display:block}
+h1{font:400 38px/1.1 var(--serif);color:var(--navy);margin:0 0 10px}.lead{font:15px/1.65 var(--serif);color:#606676;max-width:640px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{border:1px solid #ddd7ca;background:#fffdf8;border-radius:16px;padding:18px;text-align:left;color:var(--navy)}
+.card small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:6px}.card.sel{border-color:var(--navy);background:#f6f7fb;box-shadow:inset 0 0 0 1px var(--navy)}
+.field{display:block;background:#fffdf8;border:1px solid #e3ddcc;border-radius:14px;padding:11px 14px;font-size:11px;color:var(--muted);margin-bottom:12px}
+.field input{display:block;width:100%;border:0;background:none;outline:0;font-size:15px;color:var(--navy);padding-top:5px}.field:focus-within{border-color:var(--navy)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #ece7dc;font-size:12.5px}.row b{text-align:right;color:var(--navy);overflow-wrap:anywhere}
+.price{background:var(--navy);color:#fff;border-radius:18px;padding:24px;margin:18px 0}.price b{display:block;font:400 36px var(--serif);margin:6px 0;color:var(--gold2)}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:11px;padding:13px 22px;font-weight:800;font-size:12px}.btn.alt{background:#fffdf8;color:var(--navy);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+canvas{display:block;width:100%;height:160px;background:#fffdf8;border:1px dashed #c9c0a4;border-radius:12px;touch-action:none}
+.check{display:flex;gap:10px;font-size:12px;line-height:1.5;margin:14px 0}
+#ov{position:fixed;inset:0;background:#6b6f76;overflow:auto;display:none;z-index:5;padding:20px 12px}#ov.on{display:block}
+.doc{max-width:760px;margin:0 auto;background:var(--ivory);padding:48px 52px;font:14px/1.7 var(--serif)}.doc h4{color:var(--navy);margin:16px 0 4px;break-after:avoid}.doc h3{color:var(--navy);margin:26px 0 8px;break-after:avoid}
+.bar{max-width:760px;margin:0 auto 12px;display:flex;justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:12px 18px;font-size:12.5px;display:none;z-index:9;width:max-content;max-width:90vw}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{display:none}section{padding:24px 18px}header,footer{padding-left:18px;padding-right:18px}h1{font-size:30px}.cols{grid-template-columns:1fr}.doc{padding:28px 20px}}
+@media print{html,body{height:auto;overflow:visible}.app,#toast,.bar{display:none!important}#ov{display:block;position:static;background:none;padding:0}.doc{padding:0}@page{size:A4;margin:15mm}}
+#md{position:fixed;inset:0;z-index:6;overflow:auto;background:var(--ivory);display:none}#md.on{display:block}
+.mdw{max-width:560px;margin:0 auto;padding:16px 20px calc(110px + env(safe-area-inset-bottom))}
+.mdx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fffdf8;color:var(--navy);font-size:24px}
+.mdh{display:flex;align-items:flex-start;gap:20px;margin-top:18px}.mdh h1{min-width:0;padding-top:14px;font-size:34px;overflow-wrap:anywhere}
+.mdc{flex:none;width:128px;height:150px;border-radius:30px;border:4px solid #3a3a3c;background:#000;padding:20px 16px;display:flex;flex-direction:column;gap:9px}
+.mdc i{display:block;height:8px;border-radius:4px;background:#fff}.mdc i:nth-child(2){width:70%;opacity:.28}.mdc i:nth-child(3){width:85%;opacity:.28}
+.mdc b{margin-top:auto;width:26px;height:26px;border-radius:50%;background:var(--gold)}
+.mdw hr{border:0;height:1px;background:var(--line);margin:22px 0 0}
+.mdw h3{margin:20px 0 10px;font:700 22px var(--serif);color:var(--navy)}
+.mdw p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+.mdl{background:#fffdf8;border:1px solid #ddd7ca;border-radius:18px;overflow:hidden}
+.mdl div{display:flex;gap:12px;padding:14px;border-top:1px solid #ece7dc}.mdl div:first-child{border:0}
+.mdl em{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.mdl b{display:block;color:var(--navy);font-size:14px}.mdl small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.mdf{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--ivory);border-top:1px solid #e5dfd1;text-align:center}
+.mdf .btn{width:100%;max-width:520px}
+@media print{#md{display:none!important}}
+</style></head><body>
+<div class="app">
+<aside><div class="brand">ARTIBYTE</div><div class="sub">MINISTRY SOLUTIONS</div><h2>One church.<br>One digital home.</h2><nav id="steps"></nav></aside>
+<main>
+<header><div><b>AMS</b> <small>Church partner onboarding</small></div><button class="btn alt" data-doc>View agreement</button></header>
+<section><h1>Choose what your church needs.</h1><p class="lead">Select the modules to activate. Then tell us how many active members you expect each month.</p>
+<div class="grid" id="mods"></div>
+<div class="cols"><label class="field">Estimated active members per month<input id="count" inputmode="numeric" placeholder="e.g. 120"></label></div></section>
+<section><h1>Review the terms.</h1><p class="lead">These are the figures and commitments to check before signing.</p><div class="price">Due today (setup + yearly domain)<b id="due"></b><span id="month"></span></div><div id="terms"></div><p><button class="btn alt" data-doc>Read the full agreement</button></p></section>
+<section><h1>Make it official.</h1><p class="lead">Enter the church representative's details and sign.</p>
+<div class="cols">
+<label class="field">Church name<input id="church"></label><label class="field">Authorized representative<input id="rep"></label>
+<label class="field">Position (e.g. Head Pastor)<input id="pos"></label><label class="field">SEC registration no. (optional)<input id="sec"></label>
+<label class="field">Email<input id="email" type="email"></label><label class="field">Mobile<input id="mobile" type="tel"></label>
+<label class="field">Church address<input id="addr"></label><label class="field">Date<input id="date" type="date"></label></div>
+<canvas id="pad" aria-label="Signature pad"></canvas><button class="btn alt" id="clear">Clear signature</button>
+<label class="check"><input type="checkbox" id="agree">I am authorized to sign for this church, and I have read and accept the agreement and fees.</label></section>
+<section><h1>Send your payment.</h1><p class="lead">Transfer the exact amount to the official AMS account, then enter the reference number.</p>
+<div class="grid" id="banks"></div><div class="cols"><label class="field">Amount sent (₱)<input id="amt" inputmode="decimal"></label><label class="field">Reference number<input id="ref"></label></div></section>
+<section><h1 id="doneTitle"></h1><p class="lead" id="doneMsg"></p><div id="summary"></div>
+<h3>What happens next</h3><div class="row"><span>1. Verification</span><b>AMS checks your payment</b></div><div class="row"><span>2. Countersignature</span><b>AMS signs the agreement</b></div><div class="row"><span>3. Setup</span><b>Branding, member list, admin accounts</b></div><div class="row"><span>4. Training and launch</span><b>Admin orientation, then go live</b></div>
+<p><button class="btn" id="print">Print or save signed copy</button></p></section>
+<footer><button class="btn alt" id="back">Back</button><small id="pos2"></small><button class="btn" id="next"></button></footer>
+</main></div>
+<div id="ov"><div class="bar"><button class="btn alt" id="close">Close</button><button class="btn" id="print2">Print or save PDF</button></div><article class="doc" id="doc"></article></div>
+<div id="toast" role="status"></div>
+<script type="text/plain" id="agr">
+# Article I. The Platform
+## 1.1 Purpose
+This Agreement governs the Church's access to and use of the AMS Church Platform for church operations, member engagement, discipleship, pastoral care, communication and administration. Selected modules: {modules}. Available features depend on the selected configuration and subscription.
+Depending on the activated configuration, the platform may include:
+- Digital Member ID and QR verification
+- Scripture reader and daily devotionals
+- Discipleship, mentoring and small groups
+- Prayer and care requests
+- Events, announcements and messaging
+- Ministry referrals and volunteer matching
+- Admin dashboard and member management
+- Church profile, by-laws and documents
+- Other features AMS introduces from time to time
+## 1.2 Grant of License
+Subject to this Agreement and payment of fees, AMS grants the Church a limited, non-exclusive, non-transferable, revocable license to use its configured environment for its internal ministry and authorized members. The license is for use of the platform, not ownership of its source code, architecture, databases, designs or workflows.
+## 1.3 White-Label Experience
+AMS may configure the platform with the Church's name, logo, colors, content and, where available, a dedicated domain. The Church may present it as its own church app, but the underlying technology remains AMS property.
+# Article II. Commercial Terms
+## 2.1 Founding Church Pricing
+The one-time deployment fee is {setup}. This is a special Founding Church rate and does not set the price of future deployments.
+The Founding rate may be extended in consideration of the Church serving as an early deployment, feedback partner, demonstration environment and potential referral partner.
+## 2.2 Domain and Infrastructure Fee
+{domain} per year, covering the domain or access point where applicable, hosting provisioning and environment setup. It is billed with the deployment fee at signing, then yearly.
+This fee is separate from the monthly platform fee in Section 2.3.
+## 2.3 Platform Fee
+{rate} per active member per month, with a minimum of {min}. An active member is one who used the platform or was recorded as attending at least once in the billing month. Billing starts the month after signing, is itemized by email at month-end and is due on the 5th of the following month. Earlier figures are estimates only. The fee covers hosting, maintenance, security updates, bug fixes, general support and platform improvements.
+The platform fee does not include software development requested exclusively for the Church.
+## 2.4 Custom Development
+New modules, integrations, specialized reports, major redesigns and church-specific functions may be quoted separately. None is included unless stated in writing.
+Custom development includes custom workflows, custom automation or database design, major interface restructuring and functionality outside the standard platform.
+# Article III. Accounts, Data and Intellectual Property
+## 3.1 Church Environment
+The Church may be given its own logical environment. It shall ensure only authorized people have access and promptly report suspected unauthorized access or misuse.
+## 3.2 Administrators
+The Church shall designate authorized administrators to manage members, announcements, events, content and permissions. It is responsible for actions taken through their accounts.
+## 3.3 Member Information
+The Church is responsible for the accuracy and lawful collection of information about members, families, leaders and visitors, including required notices and consents.
+## 3.4 Data Ownership
+The Church keeps its rights to its records, content and branding. AMS keeps ownership of the software, infrastructure, database structures, designs, documentation and methods.
+Church records include member, attendance, group and event records, announcements and church-created content. AMS ownership also covers source code, algorithms, AI systems, templates, trademarks and technical methods. Storing data on the platform does not transfer its ownership to AMS.
+## 3.5 Intellectual Property
+The Church may not copy or reverse engineer the platform, reproduce it for another organization, sell or sublicense it, build a competing product substantially based on it, remove proprietary notices or claim the technology as its own.
+## 3.6 Church Branding
+AMS may use the Church's name and logo only to configure, operate and support its environment. Public use as a reference requires permission, which the Church may later withdraw in writing.
+# Article IV. Data Privacy and Protection
+## 4.1 Roles
+Under Republic Act No. 10173 (Data Privacy Act), the Church is the Personal Information Controller and AMS is the Personal Information Processor, acting on the Church's documented instructions. Religious affiliation and pastoral records are sensitive personal information.
+## 4.2 Purpose and Scope
+AMS processes data only to operate, support and secure the platform. It shall not sell or trade it or use it for its own marketing.
+Processing purposes are: running the Church's environment; member and leader access; attendance, groups, discipleship, care and communication features; dashboards; support; and improving security, stability and performance.
+## 4.3 Retention
+Data is kept while the account is active. After termination it is deleted or irreversibly anonymized after 90 days, unless law or a dispute requires longer. Backups are purged in the normal rotation.
+## 4.4 Data Subject Requests
+The Church is the primary contact for access, correction, erasure, objection and portability requests. AMS forwards requests it receives and gives reasonable technical help.
+## 4.5 Security
+AMS shall apply reasonable measures, including encryption in transit, need-to-know access, security patching and monitoring, separation of each church's data and periodic access review.
+## 4.6 Breach Notification
+AMS shall notify the Church without undue delay, and within 72 hours of becoming aware, of a breach likely to require notification, describing the data affected, likely consequences and steps taken. The Church makes required notices to the National Privacy Commission and data subjects, with AMS's cooperation.
+## 4.7 Subprocessors
+AMS may use hosting, database, communication and other providers bound by consistent data protection duties. AMS remains responsible for them and will list material ones on request.
+## 4.8 Cross-Border Transfers
+Data may be processed outside the Philippines, with protection comparable to that required by the Data Privacy Act.
+## 4.9 Minors
+The Church shall obtain verifiable parental or guardian consent before enabling a minor's account and collect only what is necessary. AMS shall not use minors' data for profiling or advertising.
+## 4.10 After Termination
+AMS shall make data available for export under Section 7.4, then delete or anonymize it under Section 4.3.
+# Article V. Operations and Support
+## 5.1 Platform Evolution
+AMS may improve, replace or retire features while endeavoring to keep the Church's core experience.
+## 5.2 Availability
+AMS uses commercially reasonable efforts to keep the platform available. Uninterrupted or error-free operation is not guaranteed.
+Interruptions may occur due to maintenance, updates, infrastructure or third-party failures, internet disruptions, security incidents or force majeure.
+## 5.3 Support
+The platform fee includes reasonable platform support, not unlimited custom work.
+Requests needing substantial development, investigation or data restructuring may be quoted separately.
+## 5.4 Uptime Target
+AMS targets 99% monthly availability, excluding scheduled maintenance under Section 5.7, third-party provider outages, the Church's own connectivity and force majeure. It is a target, not a guarantee. Sustained failure may be raised for good-faith remediation.
+## 5.5 Severity Levels
+- Critical: platform inaccessible to nearly all users, no workaround.
+- High: major feature such as login or attendance unusable, no reasonable workaround.
+- Medium: feature impaired, workaround exists or impact is limited.
+- Low: cosmetic issue or enhancement request.
+## 5.6 Response and Resolution Targets
+- Critical: response in 4 hours; updates every 4 to 6 hours until resolved.
+- High: response in 1 business day; resolution in 3 business days.
+- Medium: response in 2 business days; resolution in the next update cycle.
+- Low: response in 5 business days; resolution at AMS discretion.
+These are best-effort targets.
+## 5.7 Maintenance Notice
+At least 24 hours' notice is given for expected downtime, except for urgent security work.
+## 5.8 Incident Procedure
+For Critical and High incidents AMS acknowledges, describes the impact, gives updates and, on request, summarizes cause and corrective steps.
+## 5.9 Third-Party Infrastructure
+For failures solely caused by third-party providers and beyond AMS control, AMS will mitigate, inform the Church and pursue remedy with the provider.
+## 5.10 Backup and Recovery
+Server-held data is backed up daily with 7 days retained. Targets are at most 24 hours of data loss and 48 hours to restore. Data kept only on a member's device is not backed up. The Church should export its critical records.
+## 5.11 Data Loss and Restoration
+AMS restores data lost through its own failure from the latest backup. It is not responsible for loss caused by inaccurate input, Church user actions, poorly protected credentials or third-party failures under Section 5.9.
+AMS notifies the Church of a data loss or corruption event within the response time for its severity under Section 5.6.
+# Article VI. Referral Partnership
+## 6.1 Church Partner Program
+A Church may optionally refer another church or ministry. For a qualified referral that pays, the commission is 50% of the setup fee actually received (at {setup}, {commission}). Monthly, domain and custom fees are not commissionable.
+The commission is based on the amount actually paid, not any standard reference price. AMS keeps the remaining 50% and handles demonstration, proposal, contracting, collection, implementation and support. The referring Church is not required to provide technical support or development. It may share part of its own commission with the person who made the introduction, at no added cost to AMS.
+## 6.2 Referral Protection
+Referrals must be registered before or upon introduction and remain attributed for 90 days. Duplicate, self-referred or fraudulent referrals may be rejected. Commission is released within 15 business days after payment clears, proportionally for installments, adjusted for refunds and subject to withholding tax.
+Commission becomes payable once the referral is registered and accepted, the referred customer has signed, and AMS has received cleared setup payment. Amounts already released on a refunded or reversed payment may be deducted from future commissions.
+# Article VII. Payment and Termination
+## 7.1 Payment
+Setup fees are due before deployment and platform fees on the billing date. Taxes and third-party costs may be charged separately where applicable. Setup fees are non-refundable once setup starts.
+Unpaid accounts may be restricted, and reactivation may require settling outstanding amounts.
+## 7.2 Non-Payment
+After reasonable notice and a chance to pay, AMS may suspend access. Data is not deleted solely because of suspension.
+Suspended data remains subject to Sections 4.3 and 5.10.
+## 7.3 Termination
+Either party may terminate with 30 days' written notice. AMS may suspend or terminate for material breach, persistent non-payment, abuse, security risk, illegal activity or attempted copying or resale.
+Termination does not transfer ownership of the platform or any AMS intellectual property.
+## 7.4 Data Export
+The Church has 30 days to export at no charge, extendable on request to 90 days. Member, attendance, event and group records are provided in CSV or JSON, documents in PDF and uploads in original format where technically possible. Non-standard formats may be quoted. AMS software and source code are excluded.
+A reasonable fee, quoted in advance, may apply to extensions, late requests or custom export formats. Proprietary system outputs and data AMS is legally prohibited from disclosing are excluded. Data tied to an unresolved payment dispute may be withheld, except where this would breach the Data Privacy Act. If no request is made within the export period, data is deleted or anonymized under Section 4.3.
+## 7.5 Prohibited Use
+No unlawful activity, malware, unauthorized access, access to another church's data, interference, reverse engineering or resale.
+# Article VIII. General Terms
+## 8.1 Third-Party Services
+AMS is not responsible for changes or outages caused solely by third-party services beyond its control.
+The platform may rely on third-party APIs, hosting, communication, analytics, AI and payment services.
+## 8.2 Pastoral Care, Content and AI
+The platform is not an emergency or counseling service; the Church remains responsible for pastoral care. Any AI output only assists human judgment. The Church secures rights to uploaded content, and copyrighted Bible translations require publisher permission.
+AI outputs may be inaccurate or incomplete. The Church remains responsible for decisions made using them.
+## 8.3 No Guarantee of Results
+AMS does not guarantee growth in attendance, membership, giving or engagement.
+## 8.4 Limitation of Liability
+To the extent law allows, AMS is not liable for indirect, special or consequential damages or lost profits, and total liability is limited to fees paid in the previous 12 months. Liability that cannot legally be excluded is unaffected.
+## 8.5 Confidentiality
+Each party protects the other's confidential information, disclosing it only as required by law or to perform this Agreement.
+Confidential information includes pricing, strategies, technical and member information, credentials and proprietary systems.
+## 8.6 Independent Relationship
+No employment, partnership, joint venture, agency or franchise is created.
+## 8.7 Changes to Fees
+Founding rates remain as agreed. Changes to the Church's recurring fees require reasonable advance notice.
+AMS may change standard pricing for future customers. Exceptional infrastructure, regulatory, third-party or operational circumstances may shorten the notice for fee changes.
+## 8.8 Entire Agreement
+This Agreement and written addenda are the entire understanding. Material amendments must be written and accepted by both parties.
+## 8.9 Governing Law
+Philippine law governs.
+# Article IX. Acceptance and Signatures
+## 9.1 Acceptance
+By signing, the Church confirms it has reviewed this Agreement, understands it receives a license and not ownership, accepts the fees and acceptable-use rules, and has authorized its representative to sign.
+By signing, the Church also agrees to the acceptable-use requirements and understands the optional referral arrangement.
+## 9.2 Commercial Summary
+- Deployment: {setup} one-time
+- Domain and infrastructure: {domain} per year
+- Total due today: {due}
+- Platform fee from month 2: {rate} per active member, {min} minimum
+- Custom development: quoted separately
+- Referral partner: optional, 50% of setup fee received
+- Included: white-label experience, church environment, platform updates, bug fixes and general support
+# Welcome to AMS
+One church. One digital home. AMS helps churches move beyond scattered messages, spreadsheets and paper records into one digital experience built around the church, its leaders and its members.
+</script>
+<script>
+/* EDIT HERE. Prices are SAMPLES. */
+var CFG={setup:15000,domain:3000,perMember:15,minimum:999,
+API_URL:'https://script.google.com/macros/s/AKfycbyhjCWH4DP4yqwP2-bMq9jt94AP6I96FrZsp1-0oBMMEAJOfhzTVx6VqqBibyVMCQiw/exec', // Apps Script Web App URL
+SUPPORT:'', // support email or mobile
+BANKS:[['BPI','Account no. to be set'],['GCash','Account no. to be set']]};
+var MODS=[['Digital Member ID','Flip card, photo, signature, QR verification'],['Scriptures','Bible reader, search, bookmarks'],['Daily Bread','Devotionals, library, private notes'],['Discipleship','Stages, habits, mentoring'],['Small Groups','Schedule, attendance, prayer list'],['Prayer and Care','Prayer requests, counseling requests'],['Events and Updates','Calendar and announcements'],['Ministry Referrals','Match volunteers to ministries'],['Admin Dashboard','Members, registration keys, ID requests'],['Church Profile and By-Laws','Beliefs, leadership, documents']];
+var NAMES=['Configure','Review','Sign','Payment','Delivery'],cur=0,max=0,sel=[],bank='',signed=false,sent=false,busy=false;
+function $(i){return document.getElementById(i)}
+function v(i){return $(i).value.trim()}
+function P(n){return '₱'+n.toLocaleString('en-PH')}
+function count(){return parseInt(v('count'),10)||0}
+function monthly(){return Math.max(CFG.minimum,count()*CFG.perMember)}
+function due(){return CFG.setup+CFG.domain}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function rows(a){return a.map(function(r){return'<div class="row"><span>'+r[0]+'</span><b>'+esc(r[1]||'—')+'</b></div>'}).join('')}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},4000)}
+function cards(el,list,on,pick){$(el).innerHTML=list.map(function(m,i){return'<button type="button" class="card'+(on(m,i)?' sel':'')+'" data-i="'+i+'" aria-pressed="'+on(m,i)+'"><b>'+m[0]+'</b><small>'+m[1]+'</small></button>'}).join('');$(el).onclick=function(e){var b=e.target.closest('button');if(b){pick(list[+b.dataset.i]);draw()}}}
+function doc(){
+var V={modules:sel.join(', ')||'none yet',setup:P(CFG.setup),domain:P(CFG.domain),rate:P(CFG.perMember),min:P(CFG.minimum),commission:P(CFG.setup/2),due:P(due())};
+var body=$('agr').textContent.trim().split('\n').map(function(l){
+var t=esc(l.replace(/\{(\w+)\}/g,function(m,k){return V[k]}));
+return t.indexOf('## ')===0?'<h4>§'+t.slice(3)+'</h4>':t.indexOf('# ')===0?'<h3>'+t.slice(2)+'</h3>':t.indexOf('- ')===0?'<div>• '+t.slice(2)+'</div>':'<p>'+t+'</p>'}).join('');
+$('doc').innerHTML='<h1>Partnership and Platform License Agreement</h1><p><b>Provider:</b> ArtiByte Ministry Solutions (AMS)<br><b>Church:</b> '+esc(v('church')||'[Church name]')+'</p>'+body+
+'<h3>For the Church</h3>'+rows([['Church',v('church')],['SEC registration',v('sec')],['Representative',v('rep')],['Position',v('pos')],['Email',v('email')],['Mobile',v('mobile')],['Address',v('addr')],['Date',v('date')]])+(signed?'<img alt="Church signature" style="max-width:240px" src="'+$('pad').toDataURL()+'">':'<p>Signature: not yet signed</p>')+
+'<h3>For ArtiByte Ministry Solutions</h3>'+amsBlock()}
+var ICONS=[
+'<path d="M3 6h9.2a3 3 0 0 1 5.6 0H21v2h-3.2a3 3 0 0 1-5.6 0H3zM3 16h3.2a3 3 0 0 1 5.6 0H21v2h-9.2a3 3 0 0 1-5.6 0H3z"/>', // Configure
+'<path fill-rule="evenodd" d="M12 5c5.2 0 8.8 4 10 7-1.2 3-4.8 7-10 7S3.2 15 2 12c1.2-3 4.8-7 10-7zm0 3.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>', // Review
+'<path d="M3 17.2V21h3.8L17.8 10 14 6.2zM20.7 7.1a1 1 0 0 0 0-1.4l-2.4-2.4a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8z"/>', // Sign
+'<path fill-rule="evenodd" d="M4.5 5h15A2.5 2.5 0 0 1 22 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 16.5v-9A2.5 2.5 0 0 1 4.5 5zM2 9v2.5h20V9z"/>', // Payment
+'<path d="M3 20.5 22 12 3 3.5v6.6L15 12 3 13.9z"/>' // Delivery
+].map(function(p){return'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">'+p+'</svg>'});
+var MD={
+'Digital Member ID':['A church ID every member carries on their phone.','Flip card:Front and back with photo, name, ID number, role and status|QR verification:Scan to check if an ID is valid|Signatures:Member and church secretary signatures|Print and share:CR80 card size, images and calling card','Member details come from the church’s own records.'],
+'Scriptures':['Read and study the Bible inside the church app.','Bible reader:Old and New Testament by book and chapter|Search:Find a verse by reference or word|Bookmarks:Save, mark and return to verses|Read aloud:Listen using the phone’s text to speech','King James Version is the base. Copyrighted translations need publisher permission.'],
+'Daily Bread':['A short devotional to help members stay in the Word.','Daily lesson:Verse, teaching, story, reflection and prayer|Bread Library:Past lessons, saved and history|Private notes:Members write their own reflection','Lessons should be reviewed by a pastor before release.'],
+'Discipleship':['A step by step path for spiritual growth.','Stages:From foundations to making disciples|Habits:Read, pray, reflect, fellowship and serve|Mentoring:Mentor, meetings and shared goals','The church can adjust the wording of the stages.'],
+'Small Groups':['Help members belong to a group.','Group details:Leader, day, time and place|Attendance:Members track their own meetings|Prayer list:Requests and answered prayers','Group matching is confirmed by the church.'],
+'Prayer and Care':['A way for members to ask for prayer and guidance.','Prayer requests:Write, pray over and record answers|Counseling requests:Topic, urgency and preferred schedule|Safety notice:Emergency contacts are shown','This is not an emergency or counseling service.'],
+'Events and Updates':['Keep the church informed.','Calendar:Upcoming church activities|Announcements:Church-wide updates','Content is managed by the church.'],
+'Ministry Referrals':['Connect volunteers to where their gifts fit.','Gifts and availability:Skills, days and time|Ministry choice:Up to three preferred ministries|Follow up:Track contact, meeting and serving','A ministry leader confirms each placement.'],
+'Admin Dashboard':['Tools for the church office.','Members:Directory, roles and status|Registration keys:Control who can join|ID requests:Approve new and replacement cards|Printing:Preview and print ID cards','Only authorized administrators should have access.'],
+'Church Profile and By-Laws':['Your church’s identity in one place.','Profile:Mission, vision, values and beliefs|Leadership:Officers and pastors|Documents:By-Laws with PIN entry','The church provides and approves the content.']};
+function openMod(n){var d=MD[n],o=$('md');if(!o){o=document.createElement('div');o.id='md';o.setAttribute('role','dialog');document.body.appendChild(o)}
+var on=sel.indexOf(n)>-1;
+o.innerHTML='<div class="mdw"><button class="mdx" aria-label="Back">‹</button><div class="mdh"><div class="mdc"><i></i><i></i><i></i><b></b></div><h1>'+n+'</h1></div><hr><h3>Description</h3><p>'+d[0]+'</p><h3>Features</h3><div class="mdl">'+
+d[1].split('|').map(function(f){var a=f.split(':');return'<div><em>✓</em><span><b>'+a[0]+'</b><small>'+a[1]+'</small></span></div>'}).join('')+
+'</div><h3>Info</h3><p>'+d[2]+'</p></div><div class="mdf"><button class="btn'+(on?' alt':'')+'">'+(on?'Remove module':'Add module')+'</button></div>';
+o.querySelector('.mdx').onclick=function(){o.classList.remove('on')};
+o.querySelector('.mdf button').onclick=function(){var i=sel.indexOf(n);i>-1?sel.splice(i,1):sel.push(n);o.classList.remove('on');draw()};
+o.classList.add('on');o.scrollTop=0}
+function draw(){
+document.querySelectorAll('section').forEach(function(s,i){s.classList.toggle('on',i===cur)});
+$('steps').innerHTML=NAMES.map(function(n,i){return'<button class="st'+(i===cur?' on':i<cur?' done':'')+'" data-s="'+i+'"><i>'+(i<cur?'✓':ICONS[i])+'</i>'+n+'</button>'}).join('');
+cards('mods',MODS,function(m){return sel.indexOf(m[0])>-1},function(m){openMod(m[0])});
+cards('banks',CFG.BANKS,function(m){return bank===m[0]},function(m){bank=m[0]});
+$('due').textContent=P(due());$('month').textContent='Estimated monthly: '+P(monthly())+', not charged today';
+$('terms').innerHTML=rows([['Modules',sel.join(', ')],['Active members (estimate)',String(count())],['Setup, one-time',P(CFG.setup)],['Domain, yearly',P(CFG.domain)],['Billing','Starts the month after signing'],['Cancellation','30 days’ written notice']]);
+$('back').style.visibility=cur&&!sent?'visible':'hidden';
+$('next').textContent=cur===4?'Finish':cur===3?(CFG.API_URL?'Submit for verification':'Finish preview'):'Continue';$('pos2').textContent='Step '+(cur+1)+' of 5'}
+function go(n){cur=n;max=Math.max(max,n);draw();if(n===2)size()}
+function check(){
+if(cur===0){if(!sel.length)return'Select at least one module.';if(count()<1)return'Enter your estimated active members.'}
+if(cur===2){if(!v('church')||!v('rep')||!v('date'))return'Enter the church name, representative and date.';if(!/^\S+@\S+\.\S+$/.test(v('email')))return'Enter a valid email.';if(!signed)return'Draw your signature.';if(!$('agree').checked)return'Tick the acceptance box.'}
+if(cur===3){if(!bank)return'Select the account you paid to.';if(Number(v('amt').replace(/[₱,\s]/g,''))!==due())return'The amount must be '+P(due())+'.';if(v('ref').length<4)return'Enter the reference number from your receipt.'}}
+function finish(){sent=true;doc();var live=!!CFG.API_URL;
+$('doneTitle').textContent=live?'We received your submission.':'Preview complete.';
+$('doneMsg').textContent=live?'Your agreement is waiting for AMS verification and countersignature.':'Nothing was sent because no backend is connected yet.';
+$('summary').innerHTML=rows([['Church',v('church')],['Representative',v('rep')],['Paid to',bank],['Reference',v('ref')],['Status',live?'Pending verification':'Not submitted'],['Support',CFG.SUPPORT]]);go(4)}
+$('next').onclick=function(){if(busy)return;
+if(cur===4){thankYou();return}var m=check();if(m)return toast(m);if(cur<3)return go(cur+1);
+if(!CFG.API_URL)return finish();busy=true;$('next').disabled=true;
+var d={church:v('church'),representative:v('rep'),position:v('pos'),sec:v('sec'),email:v('email'),mobile:v('mobile'),address:v('addr'),date:v('date'),modules:sel,members:count(),dueToday:due(),bank:bank,reference:v('ref'),signature:$('pad').toDataURL(),amount:v('amt')};
+doc();d.agreementHtml=$('doc').innerHTML;
+fetch(CFG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'amsSubmit',payload:d})}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw Error(r.error||'Server rejected it');finish()}).catch(function(e){toast('Not submitted: '+e.message)}).then(function(){busy=false;$('next').disabled=false})};
+function thankYou(){
+var live=!!CFG.API_URL,d=document.createElement('div');
+d.setAttribute('role','dialog');
+d.style.cssText='position:fixed;inset:0;z-index:20;overflow:auto;display:flex;padding:40px 24px;text-align:center;color:#f5f2e8;background:linear-gradient(165deg,#17203a,#0e1526)';
+d.innerHTML='<div style="margin:auto;max-width:440px">'+
+'<div style="width:76px;height:76px;border-radius:50%;background:#cbb27a;color:#17203a;display:grid;place-items:center;margin:0 auto 28px;font-size:32px">✓</div>'+
+'<div style="font-size:10px;letter-spacing:.24em;color:#e2d2a7;font-weight:800">'+(live?'SUBMISSION COMPLETE':'PREVIEW COMPLETE')+'</div>'+
+'<p style="font:15px/1.75 Georgia,serif;color:#b7bdcc">'+(live?'Thank you, '+esc(v('church'))+'. Your submission is waiting for AMS verification and countersignature. It is not yet a fully executed agreement.':'This was a preview only. Nothing was sent because no backend is connected yet.')+'</p>'+
+(CFG.SUPPORT?'<p style="font-size:12px;color:#e2d2a7">'+esc(CFG.SUPPORT)+'</p>':'')+
+'<p style="font:italic 14px Georgia,serif;color:#e2d2a7;margin-top:32px">One church. One digital home.</p></div>';
+document.querySelector('.app').style.display='none';
+document.body.appendChild(d)}
+$('back').onclick=function(){go(cur-1)};
+$('steps').onclick=function(e){var b=e.target.closest('[data-s]');if(b&&!sent&&+b.dataset.s<=cur)go(+b.dataset.s)};
+document.querySelectorAll('[data-doc]').forEach(function(b){b.onclick=function(){if(!sent)doc();$('ov').classList.add('on')}});
+$('close').onclick=function(){$('ov').classList.remove('on')};
+$('print').onclick=$('print2').onclick=function(){window.print()};
+window.addEventListener('beforeprint',function(){if(!sent)doc()});
+$('count').oninput=draw;
+var pad=$('pad'),x=pad.getContext('2d'),down=false;
+function size(){var w=pad.clientWidth;if(!w||signed)return;pad.width=w;pad.height=160;x.lineWidth=2;x.lineCap='round';x.strokeStyle='#17203a'}
+function at(e){var r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]}
+pad.onpointerdown=function(e){down=true;pad.setPointerCapture(e.pointerId);x.beginPath();x.moveTo.apply(x,at(e))};
+pad.onpointermove=function(e){if(down){x.lineTo.apply(x,at(e));x.stroke();signed=true}};
+pad.onpointerup=pad.onpointercancel=function(){down=false};
+$('clear').onclick=function(){signed=false;x.clearRect(0,0,pad.width,pad.height);size()};
+var AMS_SIG=null;
+function amsBlock(){var s=AMS_SIG,b='____________________';
+return'<p>Representative: '+(s?esc(s.name):b)+'<br>Position: '+(s&&s.position?esc(s.position):b)+'<br>Signature: '+(s&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(s.image)?'<br><img alt="AMS signature" style="max-width:240px" src="'+s.image+'">':b)+'<br>Date: '+b+'</p>'}
+if(CFG.API_URL)fetch(CFG.API_URL).then(function(r){return r.json()}).then(function(r){AMS_SIG=r.sig||null;if($('ov').classList.contains('on')&&!sent)doc()}).catch(function(){});
+draw();
+</script></body></html>
